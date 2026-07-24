@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TFlix — Your Personal Streaming Service</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="glow-orb glow-orb-1"></div>
+<div class="glow-orb glow-orb-2"></div>
+<div class="glow-orb glow-orb-3"></div>
+
+<nav>
+  <div class="nav-logo">T<span>F</span>lix</div>
+  <div class="nav-links">
+    <a href="#how-it-works">How it works</a>
+    <a href="#connect">Connect</a>
+    <a href="#request">Request</a>
+  </div>
+</nav>
+
+<div class="container">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-badge"><div class="hero-badge-dot"></div> Now streaming</div>
+    <h1>Your personal<br><em>cinema</em></h1>
+    <p class="hero-sub">Hand-curated movies, shows, and music — no ads, no subscriptions, no algorithm. Just great content.</p>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="stat-card">
+      <div class="stat-num">900<span>+</span></div>
+      <div class="stat-label">Movies</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">50<span>+</span></div>
+      <div class="stat-label">Series</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">2,200<span>+</span></div>
+      <div class="stat-label">Episodes</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- HOW IT WORKS -->
+  <div class="section" id="how-it-works">
+    <div class="section-label">How it works</div>
+    <h2>Four pieces.<br>One great experience.</h2>
+    <p class="section-desc">TFlix runs on your home network. Here's what each piece does so you know exactly what you're setting up.</p>
+
+    <div class="analogy-grid">
+      <div class="analogy-card">
+        <div class="analogy-icon">🚇</div>
+        <div>
+          <h3>Tailscale — the tunnel</h3>
+          <p>A secure VPN that connects your device directly to TFlix no matter where you are. Must be ON before opening Jellyfin.</p>
+        </div>
+      </div>
+
+      <div class="analogy-card player-choice-card">
+        <div class="analogy-icon">🎬</div>
+        <div>
+          <h3>Your player — the cinema</h3>
+          <p>Choose the streaming app that works best for your device. Both show the same TFlix library.</p>
+          <div class="player-options">
+            <div class="player-pill player-jellyfin">
+              <span class="player-dot"></span>
+              <div>
+                <strong>Jellyfin</strong>
+                <span>Free &amp; open source · best for Firestick, phone, browser · requires Tailscale</span>
+              </div>
+            </div>
+            <div class="player-pill player-plex">
+              <span class="player-dot"></span>
+              <div>
+                <strong>Plex</strong>
+                <span>Free account · best for Roku · works anywhere without Tailscale</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="analogy-card">
+        <div class="analogy-icon">📱</div>
+        <div>
+          <h3>Your device — the screen</h3>
+          <p>Phone, tablet, Firestick, Roku — whatever you watch on. Install your chosen player app and you're good to go.</p>
+        </div>
+      </div>
+      <div class="analogy-card">
+        <div class="analogy-icon">🔑</div>
+        <div>
+          <h3>Your login — your seat</h3>
+          <p>Your personal account tracks what you've watched, your continue watching list, and your favorites.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="alert">
+      <strong>Jellyfin users:</strong> Always open Tailscale first and confirm it says <strong>Connected</strong> before launching Jellyfin. Think of it as punching the tunnel before walking through it. <strong>Plex users:</strong> No Tailscale needed — just sign in to your Plex account and TFlix appears automatically.
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- CONNECT -->
+  <div class="section" id="connect">
+    <div class="section-label">Getting connected</div>
+    <h2>Three steps<br>to TFlix.</h2>
+    <p class="section-desc">One-time setup. Takes about 10 minutes and then it just works. Choose your player below.</p>
+
+    <div class="connect-tabs">
+      <button class="connect-tab active" onclick="switchTab(this, 'jellyfin-steps')">
+        <span class="tab-dot tab-dot-jellyfin"></span> Jellyfin
+      </button>
+      <button class="connect-tab" onclick="switchTab(this, 'plex-steps')">
+        <span class="tab-dot tab-dot-plex"></span> Plex
+      </button>
+    </div>
+
+    <!-- JELLYFIN STEPS -->
+    <div class="steps" id="jellyfin-steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div>
+          <h3>Install Tailscale</h3>
+          <p>Download from your device's app store. Sign in with your Google account and make sure you've accepted the TFlix network invite from Tina.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div>
+          <h3>Install Jellyfin</h3>
+          <p>Available in most app stores. For Firestick, use the Downloader app to sideload it from:<br>
+          <code>jellyfin.org/downloads/clients/androidtv</code></p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div>
+          <h3>Connect to TFlix</h3>
+          <p>Open Tailscale (make sure it's connected), then open Jellyfin and enter the server address:<br>
+          <code>100.106.89.38:8096</code></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- PLEX STEPS -->
+    <div class="steps" id="plex-steps" style="display:none;">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div>
+          <h3>Create a free Plex account</h3>
+          <p>Go to <code>plex.tv</code> and sign up for a free account. Use the same email address Tina invited you with.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div>
+          <h3>Install Plex on your device</h3>
+          <p>Search for <strong>Plex</strong> in your device's app store — available on Roku, Firestick, iPhone, Android, and more. It's free to download.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div>
+          <h3>Sign in and find TFlix</h3>
+          <p>Open Plex and sign in with your account. To find TFlix: scroll down in the left sidebar → tap <strong>More</strong> → tap <strong>Servers</strong> → select <strong>TFlix</strong>. No address needed, no Tailscale required.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- REQUEST FORM -->
+  <div class="section" id="request">
+    <div class="section-label">Requests</div>
+    <h2>Want something<br>on TFlix?</h2>
+    <p class="section-desc">Submit a request and Tina will review it. Movies, shows, music — if it's good, it'll get added.</p>
+
+    <div class="form-wrap">
+      <div id="form-view">
+        <div class="form-title">New request</div>
+        <div class="form-sub">Tina will review and add it to the library.</div>
+
+        <div class="type-grid">
+          <button class="type-btn active" data-type="Movie" onclick="selectType(this)">🎬 Movie</button>
+          <button class="type-btn" data-type="TV Show" onclick="selectType(this)">📺 TV show</button>
+          <button class="type-btn" data-type="Music" onclick="selectType(this)">🎵 Music</button>
+        </div>
+
+        <div class="field">
+          <label>Title / artist</label>
+          <input type="text" id="req-title" placeholder="e.g. Pulp Fiction, The Wire, Janis Joplin...">
+        </div>
+        <div class="field">
+          <label>Your name</label>
+          <input type="text" id="req-name" placeholder="e.g. Mom, Laura, Jana...">
+        </div>
+        <div class="field">
+          <label>Note (optional)</label>
+          <textarea id="req-note" placeholder="Any extra details..."></textarea>
+        </div>
+
+        <button class="submit-btn" id="submit-btn" onclick="submitRequest()">Submit request</button>
+      </div>
+
+      <div class="success-view" id="success-view">
+        <div class="success-icon">✅</div>
+        <h3>Request sent!</h3>
+        <p id="success-msg">Tina will get on it.</p>
+        <button class="another-btn" onclick="resetForm()">Submit another request</button>
+      </div>
+
+      <div class="req-list-wrap">
+        <div class="req-list-header">
+          <span class="req-list-title">Request list</span>
+          <span class="req-badge" id="req-count">0</span>
+        </div>
+        <div id="req-list"><div class="req-empty">No requests yet — be the first!</div></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">T<span>F</span>lix</div>
+  <p>Hand-curated by Tina · Florida · No ads, ever.</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+<script src="js/main.js"></script>
+
+</body>
+</html>
