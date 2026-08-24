@@ -6,365 +6,358 @@
 <title>TFlix — Your Personal Streaming Service</title>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg: #07070f;
-    --bg2: #0d0d1a;
-    --bg3: #121220;
-    --accent: #7c6fff;
-    --accent2: #a78bfa;
-    --accent3: #4f46e5;
-    --text: #f0efff;
-    --text2: #9d9bbf;
-    --text3: #5f5d80;
-    --border: rgba(124,111,255,0.15);
-    --border2: rgba(124,111,255,0.08);
-    --card: rgba(255,255,255,0.03);
-    --card-hover: rgba(255,255,255,0.06);
-    --radius: 16px;
-    --radius-sm: 10px;
-  }
+/* ============================================
+   TFlix — styles.css
+   ============================================ */
 
-  * { box-sizing: border-box; margin: 0; padding: 0; }
+/* === VARIABLES === */
+:root {
+  --bg: #07070f;
+  --bg2: #0d0d1a;
+  --bg3: #121220;
+  --accent: #7c6fff;
+  --accent2: #a78bfa;
+  --accent3: #4f46e5;
+  --text: #f0efff;
+  --text2: #9d9bbf;
+  --text3: #5f5d80;
+  --border: rgba(124,111,255,0.15);
+  --border2: rgba(124,111,255,0.08);
+  --card: rgba(255,255,255,0.03);
+  --card-hover: rgba(255,255,255,0.06);
+  --radius: 16px;
+  --radius-sm: 10px;
+}
 
-  html { scroll-behavior: smooth; }
+/* === RESET === */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
 
-  body {
-    font-family: 'Outfit', sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    min-height: 100vh;
-    overflow-x: hidden;
-  }
+/* === BASE === */
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
 
-  /* Noise texture overlay */
-  body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
-    pointer-events: none;
-    z-index: 0;
-    opacity: 0.4;
-  }
+/* Noise texture */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.4;
+}
 
-  /* Ambient glow */
-  .glow-orb {
-    position: fixed;
-    border-radius: 50%;
-    filter: blur(120px);
-    pointer-events: none;
-    z-index: 0;
-  }
-  .glow-orb-1 { width: 600px; height: 600px; background: rgba(79,70,229,0.12); top: -200px; left: -200px; }
-  .glow-orb-2 { width: 500px; height: 500px; background: rgba(124,111,255,0.08); bottom: 20%; right: -150px; }
-  .glow-orb-3 { width: 400px; height: 400px; background: rgba(167,139,250,0.06); top: 40%; left: 30%; }
+/* === AMBIENT GLOW === */
+.glow-orb {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(120px);
+  pointer-events: none;
+  z-index: 0;
+}
+.glow-orb-1 { width: 600px; height: 600px; background: rgba(79,70,229,0.12); top: -200px; left: -200px; }
+.glow-orb-2 { width: 500px; height: 500px; background: rgba(124,111,255,0.08); bottom: 20%; right: -150px; }
+.glow-orb-3 { width: 400px; height: 400px; background: rgba(167,139,250,0.06); top: 40%; left: 30%; }
 
-  .container { max-width: 900px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+/* === LAYOUT === */
+.container { max-width: 900px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
 
-  /* NAV */
-  nav {
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    z-index: 100;
-    padding: 16px 24px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    background: rgba(7,7,15,0.85);
-    backdrop-filter: blur(20px);
-    border-bottom: 1px solid var(--border2);
-  }
-  .nav-logo { font-family: 'DM Serif Display', serif; font-size: 22px; color: var(--text); letter-spacing: -0.5px; }
-  .nav-logo span { color: var(--accent); }
-  .nav-links { display: flex; gap: 28px; }
-  .nav-links a { color: var(--text2); text-decoration: none; font-size: 14px; font-weight: 400; transition: color 0.2s; }
-  .nav-links a:hover { color: var(--text); }
+/* === NAV === */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(7,7,15,0.85);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border2);
+}
+.nav-logo { font-family: 'DM Serif Display', serif; font-size: 22px; color: var(--text); letter-spacing: -0.5px; }
+.nav-logo span { color: var(--accent); }
+.nav-links { display: flex; gap: 28px; }
+.nav-links a { color: var(--text2); text-decoration: none; font-size: 14px; font-weight: 400; transition: color 0.2s; }
+.nav-links a:hover { color: var(--text); }
 
-  /* HERO */
-  .hero {
-    padding: 160px 0 100px;
-    text-align: center;
-  }
-  .hero-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: rgba(124,111,255,0.1);
-    border: 1px solid rgba(124,111,255,0.25);
-    border-radius: 999px;
-    padding: 6px 16px;
-    font-size: 12px;
-    color: var(--accent2);
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    font-weight: 500;
-    margin-bottom: 28px;
-  }
-  .hero-badge-dot { width: 6px; height: 6px; background: var(--accent); border-radius: 50%; animation: pulse 2s infinite; }
-  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(0.8)} }
+/* === HERO === */
+.hero { padding: 160px 0 100px; text-align: center; }
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(124,111,255,0.1);
+  border: 1px solid rgba(124,111,255,0.25);
+  border-radius: 999px;
+  padding: 6px 16px;
+  font-size: 12px;
+  color: var(--accent2);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-weight: 500;
+  margin-bottom: 28px;
+}
+.hero-badge-dot { width: 6px; height: 6px; background: var(--accent); border-radius: 50%; animation: pulse 2s infinite; }
 
-  .hero h1 {
-    font-family: 'DM Serif Display', serif;
-    font-size: clamp(52px, 8vw, 88px);
-    line-height: 1;
-    letter-spacing: -2px;
-    margin-bottom: 8px;
-  }
-  .hero h1 em { color: var(--accent); font-style: italic; }
-  .hero-sub {
-    font-size: clamp(15px, 2vw, 18px);
-    color: var(--text2);
-    max-width: 520px;
-    margin: 20px auto 0;
-    line-height: 1.6;
-    font-weight: 300;
-  }
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(0.8)} }
 
-  /* STATS */
-  .stats {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
-    margin: 64px 0;
-  }
-  .stat-card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 28px 20px;
-    text-align: center;
-    transition: background 0.2s, border-color 0.2s;
-  }
-  .stat-card:hover { background: var(--card-hover); border-color: rgba(124,111,255,0.3); }
-  .stat-num { font-family: 'DM Serif Display', serif; font-size: 48px; color: var(--text); line-height: 1; }
-  .stat-num span { color: var(--accent); }
-  .stat-label { font-size: 13px; color: var(--text3); margin-top: 8px; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500; }
+.hero h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(52px, 8vw, 88px);
+  line-height: 1;
+  letter-spacing: -2px;
+  margin-bottom: 8px;
+}
+.hero h1 em { color: var(--accent); font-style: italic; }
+.hero-sub {
+  font-size: clamp(15px, 2vw, 18px);
+  color: var(--text2);
+  max-width: 520px;
+  margin: 20px auto 0;
+  line-height: 1.6;
+  font-weight: 300;
+}
 
-  /* SECTION */
-  .section { padding: 80px 0; }
-  .section-label {
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-    color: var(--accent);
-    font-weight: 600;
-    margin-bottom: 12px;
-  }
-  .section h2 {
-    font-family: 'DM Serif Display', serif;
-    font-size: clamp(28px, 4vw, 40px);
-    line-height: 1.1;
-    letter-spacing: -1px;
-    margin-bottom: 16px;
-  }
-  .section-desc { color: var(--text2); font-size: 16px; line-height: 1.7; max-width: 600px; font-weight: 300; }
+/* === STATS === */
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 64px 0; }
+.stat-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px 20px;
+  text-align: center;
+  transition: background 0.2s, border-color 0.2s;
+}
+.stat-card:hover { background: var(--card-hover); border-color: rgba(124,111,255,0.3); }
+.stat-num { font-family: 'DM Serif Display', serif; font-size: 48px; color: var(--text); line-height: 1; }
+.stat-num span { color: var(--accent); }
+.stat-label { font-size: 13px; color: var(--text3); margin-top: 8px; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500; }
 
-  /* DIVIDER */
-  .divider { height: 1px; background: var(--border2); margin: 0; }
+/* === SECTIONS === */
+.section { padding: 80px 0; }
+.section-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent); font-weight: 600; margin-bottom: 12px; }
+.section h2 { font-family: 'DM Serif Display', serif; font-size: clamp(28px, 4vw, 40px); line-height: 1.1; letter-spacing: -1px; margin-bottom: 16px; }
+.section-desc { color: var(--text2); font-size: 16px; line-height: 1.7; max-width: 600px; font-weight: 300; }
 
-  /* ANALOGY CARDS */
-  .analogy-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 40px; }
-  .analogy-card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 24px;
-    display: flex;
-    gap: 16px;
-    align-items: flex-start;
-    transition: background 0.2s;
-  }
-  .analogy-card:hover { background: var(--card-hover); }
-  .analogy-icon {
-    width: 44px; height: 44px;
-    background: rgba(124,111,255,0.12);
-    border: 1px solid rgba(124,111,255,0.2);
-    border-radius: var(--radius-sm);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 20px;
-    flex-shrink: 0;
-  }
-  .analogy-card h3 { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
-  .analogy-card p { font-size: 13px; color: var(--text2); line-height: 1.6; font-weight: 300; }
+/* === DIVIDER === */
+.divider { height: 1px; background: var(--border2); margin: 0; }
 
-  /* STEPS */
-  .steps { margin-top: 40px; display: flex; flex-direction: column; gap: 12px; }
-  .step {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 20px 24px;
-    display: flex;
-    gap: 16px;
-    align-items: flex-start;
-  }
-  .step-num {
-    width: 32px; height: 32px;
-    background: rgba(124,111,255,0.15);
-    border: 1px solid rgba(124,111,255,0.3);
-    border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 13px; font-weight: 600; color: var(--accent2);
-    flex-shrink: 0;
-  }
-  .step h3 { font-size: 15px; font-weight: 500; color: var(--text); margin-bottom: 4px; }
-  .step p { font-size: 13px; color: var(--text2); line-height: 1.6; font-weight: 300; }
-  .step code {
-    display: inline-block;
-    background: rgba(124,111,255,0.12);
-    border: 1px solid rgba(124,111,255,0.2);
-    border-radius: 6px;
-    padding: 2px 8px;
-    font-size: 12px;
-    color: var(--accent2);
-    font-family: 'Courier New', monospace;
-    margin-top: 6px;
-  }
+/* === ANALOGY CARDS === */
+.analogy-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 40px; }
+.analogy-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  transition: background 0.2s;
+}
+.analogy-card:hover { background: var(--card-hover); }
+.analogy-icon {
+  width: 44px; height: 44px;
+  background: rgba(124,111,255,0.12);
+  border: 1px solid rgba(124,111,255,0.2);
+  border-radius: var(--radius-sm);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+.analogy-card h3 { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
+.analogy-card p { font-size: 13px; color: var(--text2); line-height: 1.6; font-weight: 300; }
 
-  /* ALERT BOX */
-  .alert {
-    background: rgba(124,111,255,0.08);
-    border: 1px solid rgba(124,111,255,0.25);
-    border-left: 3px solid var(--accent);
-    border-radius: var(--radius-sm);
-    padding: 16px 20px;
-    margin-top: 24px;
-    font-size: 14px;
-    color: var(--text2);
-    line-height: 1.6;
-  }
-  .alert strong { color: var(--accent2); }
+/* === ALERT === */
+.alert {
+  background: rgba(124,111,255,0.08);
+  border: 1px solid rgba(124,111,255,0.25);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-sm);
+  padding: 16px 20px;
+  margin-top: 24px;
+  font-size: 14px;
+  color: var(--text2);
+  line-height: 1.6;
+}
+.alert strong { color: var(--accent2); }
 
-  /* REQUEST FORM */
-  .form-wrap {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 36px;
-    margin-top: 40px;
-  }
-  .form-title { font-size: 18px; font-weight: 500; color: var(--text); margin-bottom: 6px; }
-  .form-sub { font-size: 14px; color: var(--text2); margin-bottom: 28px; font-weight: 300; }
-  .type-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 20px; }
-  .type-btn {
-    border: 1px solid var(--border);
-    border-radius: var(--radius-sm);
-    padding: 12px 8px;
-    text-align: center;
-    cursor: pointer;
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--text2);
-    background: transparent;
-    transition: all 0.15s;
-    font-family: 'Outfit', sans-serif;
-  }
-  .type-btn:hover { background: var(--card-hover); border-color: rgba(124,111,255,0.3); }
-  .type-btn.active { border: 2px solid var(--accent); color: var(--accent2); background: rgba(124,111,255,0.08); }
-  .field { margin-bottom: 16px; }
-  .field label { display: block; font-size: 12px; font-weight: 500; color: var(--text3); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px; }
-  .field input, .field textarea {
-    width: 100%;
-    background: rgba(255,255,255,0.04);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-sm);
-    padding: 12px 16px;
-    font-size: 14px;
-    color: var(--text);
-    font-family: 'Outfit', sans-serif;
-    font-weight: 300;
-    outline: none;
-    transition: border-color 0.2s;
-  }
-  .field input::placeholder, .field textarea::placeholder { color: var(--text3); }
-  .field input:focus, .field textarea:focus { border-color: rgba(124,111,255,0.5); background: rgba(124,111,255,0.05); }
-  .field textarea { resize: vertical; min-height: 80px; }
-  .submit-btn {
-    width: 100%;
-    padding: 14px;
-    border-radius: var(--radius-sm);
-    border: none;
-    background: var(--accent3);
-    color: white;
-    font-size: 15px;
-    font-weight: 500;
-    cursor: pointer;
-    font-family: 'Outfit', sans-serif;
-    transition: background 0.15s, transform 0.1s;
-    letter-spacing: 0.02em;
-  }
-  .submit-btn:hover { background: var(--accent); }
-  .submit-btn:active { transform: scale(0.99); }
-  .submit-btn:disabled { background: var(--text3); cursor: not-allowed; }
+/* === STEPS === */
+.steps { margin-top: 40px; display: flex; flex-direction: column; gap: 12px; }
+.step {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+.step-num {
+  width: 32px; height: 32px;
+  background: rgba(124,111,255,0.15);
+  border: 1px solid rgba(124,111,255,0.3);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 600; color: var(--accent2);
+  flex-shrink: 0;
+}
+.step h3 { font-size: 15px; font-weight: 500; color: var(--text); margin-bottom: 4px; }
+.step p { font-size: 13px; color: var(--text2); line-height: 1.6; font-weight: 300; }
+.step code {
+  display: inline-block;
+  background: rgba(124,111,255,0.12);
+  border: 1px solid rgba(124,111,255,0.2);
+  border-radius: 6px;
+  padding: 2px 8px;
+  font-size: 12px;
+  color: var(--accent2);
+  font-family: 'Courier New', monospace;
+  margin-top: 6px;
+}
 
-  /* SUCCESS */
-  .success-view { display: none; text-align: center; padding: 40px 20px; }
-  .success-icon { font-size: 48px; margin-bottom: 16px; }
-  .success-view h3 { font-family: 'DM Serif Display', serif; font-size: 24px; color: var(--text); margin-bottom: 8px; }
-  .success-view p { font-size: 14px; color: var(--text2); font-weight: 300; }
-  .another-btn {
-    margin-top: 20px;
-    background: transparent;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-sm);
-    padding: 10px 24px;
-    font-size: 13px;
-    cursor: pointer;
-    color: var(--text2);
-    font-family: 'Outfit', sans-serif;
-    transition: background 0.15s;
-  }
-  .another-btn:hover { background: var(--card-hover); }
+/* === REQUEST FORM === */
+.form-wrap {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 36px;
+  margin-top: 40px;
+}
+.form-title { font-size: 18px; font-weight: 500; color: var(--text); margin-bottom: 6px; }
+.form-sub { font-size: 14px; color: var(--text2); margin-bottom: 28px; font-weight: 300; }
+.type-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 20px; }
+.type-btn {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px 8px;
+  text-align: center;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text2);
+  background: transparent;
+  transition: all 0.15s;
+  font-family: 'Outfit', sans-serif;
+}
+.type-btn:hover { background: var(--card-hover); border-color: rgba(124,111,255,0.3); }
+.type-btn.active { border: 2px solid var(--accent); color: var(--accent2); background: rgba(124,111,255,0.08); }
 
-  /* REQUEST LIST */
-  .req-list-wrap { margin-top: 32px; }
-  .req-list-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-  .req-list-title { font-size: 13px; font-weight: 500; color: var(--text2); text-transform: uppercase; letter-spacing: 0.08em; }
-  .req-badge { background: rgba(124,111,255,0.15); color: var(--accent2); font-size: 11px; padding: 3px 10px; border-radius: 999px; font-weight: 600; }
-  .req-item {
-    display: flex; align-items: center; gap: 12px;
-    padding: 12px 16px;
-    border: 1px solid var(--border2);
-    border-radius: var(--radius-sm);
-    margin-bottom: 6px;
-    background: rgba(255,255,255,0.02);
-  }
-  .req-type { font-size: 10px; font-weight: 600; padding: 3px 10px; border-radius: 999px; min-width: 48px; text-align: center; text-transform: uppercase; letter-spacing: 0.06em; }
-  .type-movie { background: rgba(55,138,221,0.15); color: #85b7eb; }
-  .type-tv { background: rgba(99,153,34,0.15); color: #97c459; }
-  .type-music { background: rgba(186,117,23,0.15); color: #ef9f27; }
-  .req-info { flex: 1; min-width: 0; }
-  .req-title-text { font-size: 14px; color: var(--text); font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .req-from { font-size: 12px; color: var(--text3); margin-top: 2px; }
-  .req-del { background: none; border: none; cursor: pointer; color: var(--text3); font-size: 18px; padding: 2px 4px; border-radius: 4px; transition: color 0.15s; }
-  .req-del:hover { color: #f09595; }
-  .req-empty { text-align: center; padding: 24px; color: var(--text3); font-size: 13px; border: 1px dashed rgba(124,111,255,0.15); border-radius: var(--radius-sm); font-weight: 300; }
+/* === FORM FIELDS === */
+.field { margin-bottom: 16px; }
+.field label { display: block; font-size: 12px; font-weight: 500; color: var(--text3); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px; }
+.field input, .field textarea {
+  width: 100%;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px 16px;
+  font-size: 14px;
+  color: var(--text);
+  font-family: 'Outfit', sans-serif;
+  font-weight: 300;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.field input::placeholder, .field textarea::placeholder { color: var(--text3); }
+.field input:focus, .field textarea:focus { border-color: rgba(124,111,255,0.5); background: rgba(124,111,255,0.05); }
+.field textarea { resize: vertical; min-height: 80px; }
 
-  /* FOOTER */
-  footer {
-    padding: 48px 0;
-    text-align: center;
-    border-top: 1px solid var(--border2);
-    margin-top: 80px;
-  }
-  .footer-logo { font-family: 'DM Serif Display', serif; font-size: 28px; margin-bottom: 12px; }
-  .footer-logo span { color: var(--accent); }
-  footer p { font-size: 13px; color: var(--text3); font-weight: 300; }
+/* === BUTTONS === */
+.submit-btn {
+  width: 100%;
+  padding: 14px;
+  border-radius: var(--radius-sm);
+  border: none;
+  background: var(--accent3);
+  color: white;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  font-family: 'Outfit', sans-serif;
+  transition: background 0.15s, transform 0.1s;
+  letter-spacing: 0.02em;
+}
+.submit-btn:hover { background: var(--accent); }
+.submit-btn:active { transform: scale(0.99); }
+.submit-btn:disabled { background: var(--text3); cursor: not-allowed; }
 
-  /* RESPONSIVE */
-  @media (max-width: 600px) {
-    .stats { grid-template-columns: 1fr; }
-    .analogy-grid { grid-template-columns: 1fr; }
-    .nav-links { display: none; }
-    .form-wrap { padding: 24px; }
-  }
+.another-btn {
+  margin-top: 20px;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 24px;
+  font-size: 13px;
+  cursor: pointer;
+  color: var(--text2);
+  font-family: 'Outfit', sans-serif;
+  transition: background 0.15s;
+}
+.another-btn:hover { background: var(--card-hover); }
 
-  /* ANIMATIONS */
-  @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
-  .hero > * { animation: fadeUp 0.6s ease both; }
-  .hero > *:nth-child(1) { animation-delay: 0.1s; }
-  .hero > *:nth-child(2) { animation-delay: 0.2s; }
-  .hero > *:nth-child(3) { animation-delay: 0.3s; }
+/* === SUCCESS VIEW === */
+.success-view { display: none; text-align: center; padding: 40px 20px; }
+.success-icon { font-size: 48px; margin-bottom: 16px; }
+.success-view h3 { font-family: 'DM Serif Display', serif; font-size: 24px; color: var(--text); margin-bottom: 8px; }
+.success-view p { font-size: 14px; color: var(--text2); font-weight: 300; }
+
+/* === REQUEST LIST === */
+.req-list-wrap { margin-top: 32px; }
+.req-list-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.req-list-title { font-size: 13px; font-weight: 500; color: var(--text2); text-transform: uppercase; letter-spacing: 0.08em; }
+.req-badge { background: rgba(124,111,255,0.15); color: var(--accent2); font-size: 11px; padding: 3px 10px; border-radius: 999px; font-weight: 600; }
+.req-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 16px;
+  border: 1px solid var(--border2);
+  border-radius: var(--radius-sm);
+  margin-bottom: 6px;
+  background: rgba(255,255,255,0.02);
+}
+.req-type { font-size: 10px; font-weight: 600; padding: 3px 10px; border-radius: 999px; min-width: 48px; text-align: center; text-transform: uppercase; letter-spacing: 0.06em; }
+.type-movie { background: rgba(55,138,221,0.15); color: #85b7eb; }
+.type-tv { background: rgba(99,153,34,0.15); color: #97c459; }
+.type-music { background: rgba(186,117,23,0.15); color: #ef9f27; }
+.req-info { flex: 1; min-width: 0; }
+.req-title-text { font-size: 14px; color: var(--text); font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.req-from { font-size: 12px; color: var(--text3); margin-top: 2px; }
+.req-del { background: none; border: none; cursor: pointer; color: var(--text3); font-size: 18px; padding: 2px 4px; border-radius: 4px; transition: color 0.15s; }
+.req-del:hover { color: #f09595; }
+.req-empty { text-align: center; padding: 24px; color: var(--text3); font-size: 13px; border: 1px dashed rgba(124,111,255,0.15); border-radius: var(--radius-sm); font-weight: 300; }
+
+/* === FOOTER === */
+footer {
+  padding: 48px 0;
+  text-align: center;
+  border-top: 1px solid var(--border2);
+  margin-top: 80px;
+}
+.footer-logo { font-family: 'DM Serif Display', serif; font-size: 28px; margin-bottom: 12px; }
+.footer-logo span { color: var(--accent); }
+footer p { font-size: 13px; color: var(--text3); font-weight: 300; }
+
+/* === ANIMATIONS === */
+@keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+.hero > * { animation: fadeUp 0.6s ease both; }
+.hero > *:nth-child(1) { animation-delay: 0.1s; }
+.hero > *:nth-child(2) { animation-delay: 0.2s; }
+.hero > *:nth-child(3) { animation-delay: 0.3s; }
+
+/* === RESPONSIVE === */
+@media (max-width: 600px) {
+  .stats { grid-template-columns: 1fr; }
+  .analogy-grid { grid-template-columns: 1fr; }
+  .nav-links { display: none; }
+  .form-wrap { padding: 24px; }
+}
+
 </style>
 </head>
 <body>
@@ -394,15 +387,15 @@
   <!-- STATS -->
   <div class="stats">
     <div class="stat-card">
-      <div class="stat-num">735<span>+</span></div>
+      <div class="stat-num">750<span>+</span></div>
       <div class="stat-label">Movies</div>
     </div>
     <div class="stat-card">
-      <div class="stat-num">38<span>+</span></div>
+      <div class="stat-num">40<span>+</span></div>
       <div class="stat-label">Series</div>
     </div>
     <div class="stat-card">
-      <div class="stat-num">1,650<span>+</span></div>
+      <div class="stat-num">1,900<span>+</span></div>
       <div class="stat-label">Episodes</div>
     </div>
   </div>
@@ -417,37 +410,31 @@
 
     <div class="analogy-grid">
       <div class="analogy-card">
-        <div class="analogy-icon">🚇</div>
-        <div>
-          <h3>Tailscale — the tunnel</h3>
-          <p>A secure VPN that connects your device directly to TFlix no matter where you are. Must be ON before opening Jellyfin.</p>
-        </div>
-      </div>
-      <div class="analogy-card">
         <div class="analogy-icon">🎬</div>
         <div>
-          <h3>Jellyfin — the cinema</h3>
-          <p>The streaming app where all the movies, shows, and music live. Browse, search, and watch — everything in one place.</p>
+          <h3>Plex — the cinema</h3>
+          <p>The free app that plays everything in the TFlix library. Works on pretty much any device, anywhere — no extra setup required.</p>
         </div>
       </div>
+
       <div class="analogy-card">
         <div class="analogy-icon">📱</div>
         <div>
           <h3>Your device — the screen</h3>
-          <p>Phone, tablet, Firestick, Roku — whatever you watch on. Install both apps and you're good to go.</p>
+          <p>Phone, tablet, Firestick, Roku, smart TV — whatever you watch on. Install the Plex app and you're good to go.</p>
         </div>
       </div>
       <div class="analogy-card">
         <div class="analogy-icon">🔑</div>
         <div>
           <h3>Your login — your seat</h3>
-          <p>Your personal account tracks what you've watched, your continue watching list, and your favorites.</p>
+          <p>Your personal Plex account tracks what you've watched, your continue watching list, and your favorites.</p>
         </div>
       </div>
     </div>
 
     <div class="alert">
-      <strong>Important:</strong> Always open Tailscale first and confirm it says <strong>Connected</strong> before launching Jellyfin. Think of it as punching the tunnel before walking through it.
+      <strong>No VPN or extra apps needed.</strong> Just create a free Plex account, accept the invite from Tina, and TFlix will show up automatically.
     </div>
   </div>
 
@@ -456,31 +443,43 @@
   <!-- CONNECT -->
   <div class="section" id="connect">
     <div class="section-label">Getting connected</div>
-    <h2>Three steps<br>to TFlix.</h2>
-    <p class="section-desc">One-time setup. Takes about 10 minutes and then it just works.</p>
+    <h2>Five steps<br>to TFlix.</h2>
+    <p class="section-desc">One-time setup with the free Plex app. Takes about 5 minutes and then it just works — every time.</p>
 
-    <div class="steps">
+    <div class="steps" id="plex-steps">
       <div class="step">
         <div class="step-num">1</div>
         <div>
-          <h3>Install Tailscale</h3>
-          <p>Download from your device's app store. Sign in with your Google account and make sure you've accepted the TFlix network invite from Tina.</p>
+          <h3>Install the Plex app</h3>
+          <p>Search for <strong>Plex</strong> in your device's app store — it's free. Available on Roku, Firestick, iPhone, Android, smart TVs, and web browsers at <code>app.plex.tv</code>.</p>
         </div>
       </div>
       <div class="step">
         <div class="step-num">2</div>
         <div>
-          <h3>Install Jellyfin</h3>
-          <p>Available in most app stores. For Firestick, use the Downloader app to sideload it from:<br>
-          <code>jellyfin.org/downloads/clients/androidtv</code></p>
+          <h3>Create a free Plex account</h3>
+          <p>Open the app and tap <strong>Sign Up</strong>. You can sign up with an email/password, or with your Google, Apple, or Facebook account — whatever's easiest. Use the same email address Tina sent your invite to.</p>
         </div>
       </div>
       <div class="step">
         <div class="step-num">3</div>
         <div>
-          <h3>Connect to TFlix</h3>
-          <p>Open Tailscale (make sure it's connected), then open Jellyfin and enter the server address:<br>
-          <code>100.106.89.38:8096</code></p>
+          <h3>Accept the TFlix invite</h3>
+          <p>Check your email (or your Plex notifications) for a message titled <strong>"Tina has shared Plex Media Server TFlix with you"</strong> and tap <strong>Accept Invite</strong>. If you don't see it, check your spam folder or let Tina know so she can resend it.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div>
+          <h3>Find TFlix in the app</h3>
+          <p>Open Plex and sign in. Tap the menu icon (☰) in the top-left, scroll down past your own library section, and look under <strong>Other Servers</strong> — tap <strong>TFlix</strong>. It'll now appear in your server list every time you open the app.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">5</div>
+        <div>
+          <h3>Start watching</h3>
+          <p>Browse Movies, TV Shows, or Music from the TFlix home screen, tap a title, and hit play. Your progress, continue-watching list, and favorites are all saved to your account automatically.</p>
         </div>
       </div>
     </div>
@@ -548,82 +547,121 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
 <script>
-  emailjs.init('YRscMisCepFj-Vxve');
-  var selectedType = 'Movie';
-  var requests = [];
+/* ============================================
+   TFlix — main.js
+   ============================================ */
 
-  function selectType(el) {
-    document.querySelectorAll('.type-btn').forEach(function(b){ b.classList.remove('active'); });
-    el.classList.add('active');
-    selectedType = el.getAttribute('data-type');
-  }
+// Initialize EmailJS
+emailjs.init('YRscMisCepFj-Vxve');
 
-  function submitRequest() {
-    var title = document.getElementById('req-title').value.trim();
-    var name = document.getElementById('req-name').value.trim();
-    var note = document.getElementById('req-note').value.trim();
-    if (!title) { document.getElementById('req-title').focus(); return; }
-    if (!name) { document.getElementById('req-name').focus(); return; }
+// State
+var selectedType = 'Movie';
+var requests = [];
 
-    var btn = document.getElementById('submit-btn');
-    btn.disabled = true;
-    btn.textContent = 'Sending...';
+// Select request type
+function selectType(el) {
+  document.querySelectorAll('.type-btn').forEach(function(b) {
+    b.classList.remove('active');
+  });
+  el.classList.add('active');
+  selectedType = el.getAttribute('data-type');
+}
 
-    requests.unshift({ type: selectedType, title: title, name: name, note: note, id: Date.now() });
-    renderList();
+// Submit request
+function submitRequest() {
+  var title = document.getElementById('req-title').value.trim();
+  var name = document.getElementById('req-name').value.trim();
+  var note = document.getElementById('req-note').value.trim();
 
-    emailjs.send('service_m58ayko', 'template_jny0t1r', {
-      to_email: 'pyhacker404@gmail.com',
-      from_name: name,
-      request_type: selectedType,
-      request_title: title,
-      note: note || 'No note provided',
-      message: name + ' requested a ' + selectedType + ': ' + title + (note ? ' — ' + note : '')
-    }).then(function() {
-      showSuccess(title);
-    }, function() {
-      showSuccess(title);
-    });
-  }
+  if (!title) { document.getElementById('req-title').focus(); return; }
+  if (!name) { document.getElementById('req-name').focus(); return; }
 
-  function showSuccess(title) {
-    document.getElementById('success-msg').textContent = '"' + title + '" has been added to the request list and Tina has been notified!';
-    document.getElementById('form-view').style.display = 'none';
-    document.getElementById('success-view').style.display = 'block';
-  }
+  var btn = document.getElementById('submit-btn');
+  btn.disabled = true;
+  btn.textContent = 'Sending...';
 
-  function resetForm() {
-    document.getElementById('req-title').value = '';
-    document.getElementById('req-name').value = '';
-    document.getElementById('req-note').value = '';
-    var btn = document.getElementById('submit-btn');
-    btn.disabled = false;
-    btn.textContent = 'Submit request';
-    document.getElementById('form-view').style.display = 'block';
-    document.getElementById('success-view').style.display = 'none';
-  }
-
-  function deleteRequest(id) {
-    requests = requests.filter(function(r){ return r.id !== id; });
-    renderList();
-  }
-
-  function typeClass(t) {
-    if (t === 'Movie') return 'type-movie';
-    if (t === 'TV Show') return 'type-tv';
-    return 'type-music';
-  }
-
-  function renderList() {
-    var el = document.getElementById('req-list');
-    document.getElementById('req-count').textContent = requests.length;
-    if (!requests.length) { el.innerHTML = '<div class="req-empty">No requests yet — be the first!</div>'; return; }
-    el.innerHTML = requests.map(function(r){
-      return '<div class="req-item"><span class="req-type ' + typeClass(r.type) + '">' + r.type + '</span><div class="req-info"><div class="req-title-text">' + r.title + '</div><div class="req-from">from ' + r.name + (r.note ? ' · ' + r.note : '') + '</div></div><button class="req-del" onclick="deleteRequest(' + r.id + ')">&times;</button></div>';
-    }).join('');
-  }
-
+  // Add to local list
+  requests.unshift({
+    type: selectedType,
+    title: title,
+    name: name,
+    note: note,
+    id: Date.now()
+  });
   renderList();
+
+  // Send email
+  emailjs.send('service_m58ayko', 'template_jny0t1r', {
+    to_email: 'pyhacker404@gmail.com',
+    from_name: name,
+    request_type: selectedType,
+    request_title: title,
+    note: note || 'No note provided',
+    message: name + ' requested a ' + selectedType + ': ' + title + (note ? ' — ' + note : '')
+  }).then(function() {
+    showSuccess(title);
+  }, function() {
+    showSuccess(title);
+  });
+}
+
+// Show success state
+function showSuccess(title) {
+  document.getElementById('success-msg').textContent = '"' + title + '" has been added to the request list and Tina has been notified!';
+  document.getElementById('form-view').style.display = 'none';
+  document.getElementById('success-view').style.display = 'block';
+}
+
+// Reset form
+function resetForm() {
+  document.getElementById('req-title').value = '';
+  document.getElementById('req-name').value = '';
+  document.getElementById('req-note').value = '';
+  var btn = document.getElementById('submit-btn');
+  btn.disabled = false;
+  btn.textContent = 'Submit request';
+  document.getElementById('form-view').style.display = 'block';
+  document.getElementById('success-view').style.display = 'none';
+}
+
+// Delete request from list
+function deleteRequest(id) {
+  requests = requests.filter(function(r) { return r.id !== id; });
+  renderList();
+}
+
+// Get type CSS class
+function typeClass(t) {
+  if (t === 'Movie') return 'type-movie';
+  if (t === 'TV Show') return 'type-tv';
+  return 'type-music';
+}
+
+// Render request list
+function renderList() {
+  var el = document.getElementById('req-list');
+  document.getElementById('req-count').textContent = requests.length;
+
+  if (!requests.length) {
+    el.innerHTML = '<div class="req-empty">No requests yet — be the first!</div>';
+    return;
+  }
+
+  el.innerHTML = requests.map(function(r) {
+    return '<div class="req-item">' +
+      '<span class="req-type ' + typeClass(r.type) + '">' + r.type + '</span>' +
+      '<div class="req-info">' +
+        '<div class="req-title-text">' + r.title + '</div>' +
+        '<div class="req-from">from ' + r.name + (r.note ? ' · ' + r.note : '') + '</div>' +
+      '</div>' +
+      '<button class="req-del" onclick="deleteRequest(' + r.id + ')">&times;</button>' +
+    '</div>';
+  }).join('');
+}
+
+// Init
+renderList();
+
 </script>
 
 </body>
